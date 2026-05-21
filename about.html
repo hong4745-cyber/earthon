@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EARTHON — 소개</title>
+  <meta name="description" content="우리가 만드는 지구의 내일. EARTHON의 이야기, 역사, 가치를 소개합니다.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gmarket-sans@1.0.0/dist/GmarketSans.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
+  <style>
+    /* 타임라인 항목 초기 상태
+       JS가 --tl-x 변수 주입: 홀수=−60px(왼쪽), 짝수=+60px(오른쪽)
+       .tl-visible 추가 시 translateX(0) 으로 부드럽게 이동 */
+    .tl-item {
+      opacity: 0;
+      transform: translateX(var(--tl-x, -60px));
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tl-item.tl-visible { opacity: 1; transform: translateX(0); }
+
+    /* 가치 카드 초기 상태 — 아래에서 위로 */
+    .value-card {
+      opacity: 0;
+      transform: translateY(48px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .value-card.card-visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="site-logo">EARTH<span>ON</span></a>
+      <div class="header-right"><nav class="gnb" aria-label="주 메뉴">
+        <a href="index.html">홈</a>
+        <a href="about.html" class="active">소개</a>
+        <a href="program.html">프로그램</a>
+      </nav>
+      <a href="contact.html" class="header-cta">참여신청</a></div>
+      <button class="hamburger" aria-label="모바일 메뉴 열기" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" aria-label="모바일 메뉴">
+      <a href="index.html">홈</a>
+      <a href="about.html" class="active">소개</a>
+      <a href="program.html">프로그램</a>
+      <a href="contact.html">참여신청</a>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- =============================================
+         ① 페이지 히어로
+         짙은 녹색 + 하단 왼쪽 오렌지 그라디언트
+         ============================================= -->
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="about-hero-bg-green" aria-hidden="true"></div>  <!-- 초록 그라디언트 레이어 -->
+      <div class="about-hero-bg-orange" aria-hidden="true"></div> <!-- 좌하단 오렌지 광원 -->
+
+      <div class="container">
+        <!-- "About EARTHON" 오렌지 라벨 -->
+        <p class="about-hero-label" data-aos="fade-right">About EARTHON</p>
+        <h1 id="about-title" data-aos="fade-up" data-aos-delay="100">
+          우리가 만드는<br>지구의 내일
+        </h1>
+        <p data-aos="fade-up" data-aos-delay="200">
+          EARTHON은 일상 속 작은 실천으로 지구 환경 문제를 해결하고자 하는<br>
+          캠페인입니다. 2022년부터 시작한 이 여정에 많은 분들을 초대합니다.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- =============================================
+         ② 스플릿 인트로
+         좌: 이미지 스택(작은 이미지 radius 10px + 왼쪽 포인트)
+         우: Our Story + 통계(왼쪽 초록 포인트) + CTA
+         ============================================= -->
+    <section class="split-intro" aria-labelledby="story-title">
+      <div class="container">
+        <div class="split-grid">
+
+          <!-- 좌측 이미지 스택 -->
+          <div class="split-img-stack" data-aos="fade-right" data-aos-duration="800">
+            <div class="split-img-main">
+              <img src="images/about_01.jpg" onerror="this.src='https://images.unsplash.com/photo-1519070994522-88c6b756330e?w=700&auto=format&fit=crop&q=80'" alt="기후 위기 이미지" loading="lazy">
+            </div>
+            <!-- radius 10px + 왼쪽 오렌지 포인트 라인 -->
+            <div class="split-img-sub">
+              <img src="images/about_02.jpg" onerror="this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&auto=format&fit=crop&q=80'" alt="자연 풍경" loading="lazy">
+            </div>
+          </div>
+
+          <!-- 우측 텍스트+통계+CTA -->
+          <div class="split-text" data-aos="fade-left" data-aos-delay="150">
+            <!-- style.css의 공통 .section-label 클래스 사용 -->
+            <p class="section-label">Our Story</p>
+            <h2 id="story-title">기후 위기 앞에서<br>우리가 선택한 방식</h2>
+            <p class="intro-desc">환경 문제는 거대한 정책만으로 해결되지 않습니다. EARTHON은 매일 반복되는 작은 실천들이 모여 지구를 바꿀 수 있다고 믿습니다.</p>
+            <p class="intro-desc">30일이라는 시간 동안 의미 있는 습관을 형성하고, 전국 4만 8천여 명의 참여자들과 함께 실질적인 탄소 감축 효과를 만들어왔습니다.</p>
+
+            <!-- 통계 2×2 — 왼쪽 초록 포인트 보더 -->
+            <div class="stat-grid">
+              <div class="stat-box"><strong>2022</strong><span>캠페인 시작 연도</span></div>
+              <div class="stat-box"><strong>48K+</strong><span>누적 참여자 수 ↑</span></div>
+              <div class="stat-box"><strong>3,240t</strong><span>절감한 탄소 총량</span></div>
+              <div class="stat-box"><strong>127개</strong><span>참여 도시</span></div>
+            </div>
+
+            <a href="contact.html" class="btn-split-cta">
+              함께하기 <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =============================================
+         ③ 버티컬 타임라인
+         모든 항목: 텍스트 왼쪽(우정렬) / 아이콘 오른쪽
+         아이콘 호버: 짙은 초록 배경 + 흰 아이콘
+         ============================================= -->
+    <section class="timeline-section" aria-labelledby="history-title">
+      <div class="container">
+
+        <header class="timeline-header" data-aos="fade-up">
+          <p class="section-label" style="justify-content:center;">History</p>
+          <h2 id="history-title">EARTHON의 발자취</h2>
+          <p>2022년 소규모로 시작하여 전국 규모의 환경 캠페인으로 성장한 여정입니다.</p>
+        </header>
+
+        <div class="timeline-wrap">
+
+          <!-- 항목 1: 왼쪽 (홀수) -->
+          <div class="tl-item">
+            <div class="tl-left">
+              <span class="tl-date">2022. 03</span>
+              <p class="tl-title">파일럿 챌린지 시작</p>
+              <p class="tl-desc">서울 성동구에서 300명 규모의 첫 번째 제로웨이스트 챌린지를 시작했습니다.</p>
+            </div>
+            <div class="tl-icon" title="씨앗의 시작"><i class="fa-solid fa-seedling"></i></div>
+            <div class="tl-empty"></div>
+          </div>
+
+          <!-- 항목 2: 오른쪽 (짝수) -->
+          <div class="tl-item">
+            <div class="tl-empty"></div>
+            <div class="tl-icon" title="도시 확장"><i class="fa-solid fa-city"></i></div>
+            <div class="tl-right">
+              <span class="tl-date">2022. 09</span>
+              <p class="tl-title">5개 도시 확장</p>
+              <p class="tl-desc">서울, 부산, 대구, 인천, 광주로 확장하며 참여자 5,000명을 돌파했습니다.</p>
+            </div>
+          </div>
+
+          <!-- 항목 3: 왼쪽 -->
+          <div class="tl-item">
+            <div class="tl-left">
+              <span class="tl-date">2023. 04</span>
+              <p class="tl-title">기업 연계 프로그램 론칭</p>
+              <p class="tl-desc">20개 기업과 파트너십을 체결하고 임직원 단체 참여 프로그램을 시작했습니다.</p>
+            </div>
+            <div class="tl-icon" title="기업 협력"><i class="fa-solid fa-handshake"></i></div>
+            <div class="tl-empty"></div>
+          </div>
+
+          <!-- 항목 4: 오른쪽 -->
+          <div class="tl-item">
+            <div class="tl-empty"></div>
+            <div class="tl-icon" title="수상"><i class="fa-solid fa-award"></i></div>
+            <div class="tl-right">
+              <span class="tl-date">2023. 11</span>
+              <p class="tl-title">환경부 우수 캠페인 선정</p>
+              <p class="tl-desc">환경부 주관 '2023 그린라이프 어워드'에서 우수 민간 캠페인으로 선정됐습니다.</p>
+            </div>
+          </div>
+
+          <!-- 항목 5: 왼쪽 -->
+          <div class="tl-item">
+            <div class="tl-left">
+              <span class="tl-date">2024. 06</span>
+              <p class="tl-title">누적 참여자 3만 명 돌파</p>
+              <p class="tl-desc">전국 80개 도시로 확대되며 참여자 3만 명, 절감 탄소량 2,000t을 달성했습니다.</p>
+            </div>
+            <div class="tl-icon" title="참여자 성장"><i class="fa-solid fa-users"></i></div>
+            <div class="tl-empty"></div>
+          </div>
+
+          <!-- 항목 6: 오른쪽 -->
+          <div class="tl-item">
+            <div class="tl-empty"></div>
+            <div class="tl-icon" title="글로벌 성장"><i class="fa-solid fa-earth-asia"></i></div>
+            <div class="tl-right">
+              <span class="tl-date">2025. 03</span>
+              <p class="tl-title">4만 8천 명 · 127개 도시</p>
+              <p class="tl-desc">전국 127개 도시, 4만 8천 명 이상의 참여자들과 함께 더 큰 변화를 만듭니다.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =============================================
+         ④ 가치 카드 그리드 — 4개 세로형 1행(1×4)
+         아래에서 위로 순차 등장 (about.js)
+         ============================================= -->
+    <section class="values-section" aria-labelledby="values-title">
+      <div class="container">
+
+        <header class="values-header" data-aos="fade-up">
+          <p class="section-label" style="justify-content:center; color:var(--color-accent);">Our Values</p>
+          <h2 id="values-title">우리가 지향하는 가치</h2>
+          <p>EARTHON의 캠페인은 아래 네 가지 핵심 가치를 토대로 운영됩니다.</p>
+        </header>
+
+        <div class="values-grid">
+          <article class="value-card">
+            <div class="value-icon"><i class="fa-solid fa-leaf"></i></div>
+            <h3>지속가능성</h3>
+            <p>한 번의 이벤트로 끝나지 않는, 일상 속에 뿌리내리는 지속 가능한 실천을 추구합니다.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-icon"><i class="fa-solid fa-people-group"></i></div>
+            <h3>연대와 공동체</h3>
+            <p>개인의 실천을 공동체의 힘으로 연결합니다. 함께하면 변화는 더 크고 빠릅니다.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h3>투명한 측정</h3>
+            <p>실질적인 탄소 절감 데이터를 공개하고, 참여자 개인의 기여를 수치로 확인할 수 있습니다.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-icon"><i class="fa-solid fa-heart"></i></div>
+            <h3>접근성</h3>
+            <p>누구나 부담 없이 시작할 수 있어야 합니다. 모든 프로그램은 무료로 운영됩니다.</p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =============================================
+         ⑤ 파트너 롤링 배너
+         두 세트 연속 + translateX(-50%) seamless 루프
+         20s 속도 (이전 28s보다 빠름)
+         ============================================= -->
+    <section class="partners-section" aria-label="함께하는 파트너">
+      <div class="container">
+        <header class="partners-header" data-aos="fade-up">
+          <p class="section-label" style="justify-content:center;">Partners</p>
+          <h2>함께하는 파트너</h2>
+        </header>
+      </div>
+
+      <div class="marquee-wrap">
+        <div class="marquee-track">
+          <!-- 세트 A -->
+          <div class="partner-card"><i class="fa-solid fa-leaf"></i> GreenKorea</div>
+          <div class="partner-card"><i class="fa-solid fa-building"></i> EcoFoundation</div>
+          <div class="partner-card"><i class="fa-solid fa-industry"></i> SustainCorp</div>
+          <div class="partner-card"><i class="fa-solid fa-train-subway"></i> Seoul Metro</div>
+          <div class="partner-card"><i class="fa-solid fa-microchip"></i> ClimaTech</div>
+          <div class="partner-card"><i class="fa-solid fa-graduation-cap"></i> EcoEdu</div>
+          <div class="partner-card"><i class="fa-solid fa-store"></i> ZeroMart</div>
+          <div class="partner-card"><i class="fa-solid fa-bus"></i> GreenBus</div>
+          <!-- 세트 B — seamless 루프를 위한 동일 복사 -->
+          <div class="partner-card"><i class="fa-solid fa-leaf"></i> GreenKorea</div>
+          <div class="partner-card"><i class="fa-solid fa-building"></i> EcoFoundation</div>
+          <div class="partner-card"><i class="fa-solid fa-industry"></i> SustainCorp</div>
+          <div class="partner-card"><i class="fa-solid fa-train-subway"></i> Seoul Metro</div>
+          <div class="partner-card"><i class="fa-solid fa-microchip"></i> ClimaTech</div>
+          <div class="partner-card"><i class="fa-solid fa-graduation-cap"></i> EcoEdu</div>
+          <div class="partner-card"><i class="fa-solid fa-store"></i> ZeroMart</div>
+          <div class="partner-card"><i class="fa-solid fa-bus"></i> GreenBus</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- 푸터 -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="site-logo">EARTH<span>ON</span></a>
+        <p>지구를 위한 30일 챌린지.<br>작은 실천이 만드는 거대한 변화를 함께 만들어 나갑니다.<br>지금 당신의 여정을 시작하세요.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="인스타그램"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="유튜브"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="페이스북"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="트위터/X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <nav class="footer-col" aria-label="탐색하기"><h4>탐색하기</h4><ul><li><a href="index.html">소개</a></li><li><a href="program.html">프로그램</a></li><li><a href="about.html">팀 소개</a></li><li><a href="contact.html">참여 신청</a></li><li><a href="#">공지사항</a></li></ul></nav>
+      <nav class="footer-col" aria-label="정보"><h4>정보</h4><ul><li><a href="#">개인정보처리방침</a></li><li><a href="#">이용약관</a></li><li><a href="#">FAQ</a></li><li><a href="#">문의하기</a></li></ul></nav>
+      <address class="footer-col"><h4>연락처</h4><ul><li><a href="mailto:hello@earthon.kr">hello@earthon.kr</a></li><li><a href="tel:0212345678">02-1234-5678</a></li></ul></address>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 EARTHON Campaign. All rights reserved.</p>
+      <div class="footer-bottom-links"><a href="#">개인정보처리방침</a><a href="#">이용약관</a><a href="#">사이트맵</a></div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>

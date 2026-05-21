@@ -1,0 +1,193 @@
+/* =============================================
+   contact.css — contact.html 전용 스타일
+   ============================================= */
+
+/* =============================================
+   1. 히어로 섹션 (Hero)
+   ============================================= */
+.contact-hero { position: relative; min-height: 380px; display: flex; align-items: center; background: linear-gradient(135deg, #1A2E1A 0%, #2A4A2A 50%, #1E3520 100%); overflow: hidden; padding-top: 68px; } /* 짙은 초록 그라디언트 배경 */
+.contact-hero::before { content: ''; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&auto=format&fit=crop&q=60') center/cover; opacity: 0.12; } /* 반투명 자연 배경 이미지 */
+.contact-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(26,46,26,0.8) 40%, transparent); } /* 왼쪽 어두운 그라디언트 오버레이 */
+
+.contact-hero .container { position: relative; z-index: 2; padding-top: 80px; padding-bottom: 80px; } /* 히어로 내용물 z-index 올려 오버레이 위에 표시 */
+
+.hero-label { font-family: var(--font-en); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-accent); display: flex; align-items: center; gap: 8px; margin-bottom: 20px; } /* 상단 소라벨 */
+.hero-label::before { content: '—'; }                                       /* 라벨 앞 대시 */
+
+.contact-hero h1 { font-family: var(--font-ko); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; color: var(--color-white); line-height: 1.25; margin-bottom: 20px; word-break: keep-all; } /* 히어로 메인 타이틀 */
+.contact-hero p { font-size: var(--fs-base); color: rgba(255,255,255,0.7); max-width: 480px; line-height: 1.8; } /* 히어로 서브 텍스트 */
+
+/* =============================================
+   2. 문의 + 신청 폼 섹션 (Contact Form)
+   ============================================= */
+.contact-form-section { padding: 100px 0; background: var(--color-white); } /* 흰 배경 섹션 */
+
+.contact-form-wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 380px 1fr; gap: 60px; align-items: start; } /* 좌우 2열 레이아웃 */
+
+/* ---------- 좌측 연락처 카드 ---------- */
+.contact-info-card { background: var(--color-primary); border-radius: var(--radius-lg); padding: 48px 40px; color: var(--color-white); position: sticky; top: 90px; } /* 짙은 초록 카드·sticky 고정 */
+
+.contact-info-card .section-label { color: var(--color-accent); margin-bottom: 20px; } /* 라벨 오렌지 */
+.contact-info-card h2 { font-size: var(--fs-xl); font-weight: 800; line-height: 1.3; margin-bottom: 16px; } /* 카드 제목 */
+.contact-info-card .card-desc { font-size: var(--fs-sm); color: rgba(255,255,255,0.65); line-height: 1.8; margin-bottom: 36px; } /* 카드 설명 */
+
+.contact-info-list { display: flex; flex-direction: column; gap: 24px; margin-bottom: 40px; } /* 연락처 항목 목록 */
+.contact-info-item { display: flex; gap: 16px; align-items: flex-start; }   /* 아이콘 + 텍스트 행 */
+.contact-info-item .icon-wrap { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: var(--fs-sm); color: var(--color-accent); } /* 아이콘 원형 배경 */
+.contact-info-item .info-text strong { display: block; font-size: var(--fs-xs); font-family: var(--font-en); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 4px; } /* 항목 레이블 (EMAIL 등) */
+.contact-info-item .info-text span { font-size: var(--fs-sm); color: rgba(255,255,255,0.85); line-height: 1.6; } /* 항목 값 텍스트 */
+
+.card-social-title { font-size: var(--fs-xs); font-family: var(--font-en); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 14px; } /* "FOLLOW US" 라벨 */
+.card-socials { display: flex; gap: 10px; }                                 /* SNS 아이콘 가로 나열 */
+.card-socials a { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.7); font-size: var(--fs-sm); transition: var(--transition); } /* SNS 아이콘 버튼 */
+.card-socials a:hover { background: var(--color-accent); color: var(--color-white); transform: translateY(-2px); } /* 호버 오렌지 배경 */
+
+/* ---------- 우측 신청 폼 ---------- */
+.challenge-form-wrap { padding: 8px 0; }                                    /* 폼 상단 여백 */
+.challenge-form-wrap h3 { font-size: var(--fs-xl); font-weight: 800; margin-bottom: 8px; } /* 폼 제목 */
+.challenge-form-wrap .form-desc { font-size: var(--fs-sm); color: var(--color-text-mid); margin-bottom: 36px; } /* 폼 설명 */
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; } /* 2열 입력 행 */
+.form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; } /* 단독 입력 그룹 */
+.form-group label { font-size: var(--fs-sm); font-weight: 600; color: var(--color-text-dark); } /* 라벨 텍스트 */
+.form-group label .req { color: var(--color-accent); margin-left: 2px; }    /* 필수 * 표시 */
+
+.form-input, .form-select, .form-textarea { width: 100%; padding: 12px 16px; border: 1.5px solid var(--color-border); border-radius: var(--radius-md); font-size: var(--fs-sm); color: var(--color-text-dark); background: var(--color-white); transition: border-color var(--transition); outline: none; } /* 폼 입력 기본 스타일 */
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(42,74,42,0.1); } /* 포커스 시 초록 테두리·쉐도우 */
+.form-input::placeholder, .form-textarea::placeholder { color: var(--color-text-light); } /* 플레이스홀더 색 */
+.form-select { -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8A88' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer; } /* 커스텀 드롭다운 화살표 */
+.form-textarea { min-height: 120px; resize: vertical; line-height: 1.6; }   /* 가변 높이 텍스트에리어 */
+
+/* 관심 미션 체크박스 */
+.checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; } /* 2열 체크박스 그리드 */
+.checkbox-item { display: flex; align-items: center; gap: 10px; cursor: pointer; } /* 체크박스 행 */
+.checkbox-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--color-primary); cursor: pointer; flex-shrink: 0; } /* 체크박스 크기·색상 */
+.checkbox-item span { font-size: var(--fs-sm); color: var(--color-text-mid); } /* 체크박스 레이블 텍스트 */
+
+/* 개인정보 동의 */
+.privacy-agree { display: flex; align-items: flex-start; gap: 10px; margin: 20px 0 28px; font-size: var(--fs-xs); color: var(--color-text-mid); line-height: 1.6; } /* 동의 체크 행 */
+.privacy-agree input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--color-primary); flex-shrink: 0; margin-top: 2px; } /* 동의 체크박스 */
+.privacy-agree a { color: var(--color-primary); text-decoration: underline; } /* 약관 링크 */
+
+/* 제출 버튼 */
+.btn-submit { width: 100%; padding: 16px; background: var(--color-primary); color: var(--color-white); border-radius: var(--radius-md); font-size: var(--fs-base); font-weight: 700; font-family: var(--font-ko); display: flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition); } /* 전체 너비 제출 버튼 */
+.btn-submit:hover { background: var(--color-primary-light); transform: translateY(-2px); box-shadow: var(--shadow-md); } /* 호버 올라가는 효과 */
+
+/* =============================================
+   3. FAQ 섹션
+   ============================================= */
+.faq-section { padding: 100px 0; background: var(--color-bg-cream); }       /* 베이지 배경 FAQ 섹션 */
+
+.faq-inner { max-width: var(--max-width); margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 320px 1fr; gap: 80px; align-items: start; } /* 좌우 2열 레이아웃 */
+
+/* 좌측 설명 영역 */
+.faq-left h2 { font-size: var(--fs-2xl); font-weight: 800; line-height: 1.3; margin-bottom: 16px; word-break: keep-all; } /* FAQ 제목 */
+.faq-left p { font-size: var(--fs-sm); color: var(--color-text-mid); line-height: 1.8; margin-bottom: 32px; } /* FAQ 설명 */
+
+/* 우측 아코디언 */
+.faq-list { display: flex; flex-direction: column; gap: 0; }                /* 아코디언 목록 */
+.faq-item { border-bottom: 1px solid var(--color-border); }                 /* 항목 구분선 */
+.faq-question { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 22px 0; text-align: left; font-size: var(--fs-base); font-weight: 600; font-family: var(--font-ko); color: var(--color-text-dark); cursor: pointer; transition: color var(--transition); background: none; border: none; } /* 질문 버튼 */
+.faq-question:hover { color: var(--color-primary); }                        /* 호버 초록 */
+.faq-question .faq-icon { width: 24px; height: 24px; border-radius: 50%; background: var(--color-border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: var(--fs-xs); color: var(--color-text-mid); transition: var(--transition); } /* +/- 아이콘 원형 배경 */
+.faq-item.active .faq-question { color: var(--color-primary); }             /* 열린 질문 색상 */
+.faq-item.active .faq-icon { background: var(--color-primary); color: var(--color-white); transform: rotate(45deg); } /* 열린 상태 아이콘 */
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; } /* 아코디언 닫힌 상태 */
+.faq-item.active .faq-answer { max-height: 300px; padding-bottom: 20px; }  /* 아코디언 열린 상태 */
+.faq-answer p { font-size: var(--fs-sm); color: var(--color-text-mid); line-height: 1.8; } /* 답변 텍스트 */
+
+/* =============================================
+   4. 소셜 채널 섹션 (Community)
+   ============================================= */
+.social-section { padding: 100px 0; background: var(--color-bg-dark); color: var(--color-white); } /* 다크 배경 섹션 */
+
+.social-section .section-label { color: var(--color-accent); justify-content: center; } /* 중앙 정렬 라벨 */
+.social-section h2 { font-size: var(--fs-2xl); font-weight: 800; text-align: center; margin-bottom: 64px; } /* 섹션 제목 */
+
+.social-grid { max-width: var(--max-width); margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; } /* 4열 소셜 카드 그리드 */
+
+.social-card { text-align: center; padding: 40px 24px; border-radius: var(--radius-lg); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); transition: var(--transition); } /* 소셜 카드 */
+.social-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); } /* 호버 시 올라가는 효과 */
+.social-icon { font-size: 2.2rem; margin-bottom: 20px; display: block; }    /* SNS 아이콘 크기 */
+.social-card h4 { font-family: var(--font-en); font-size: var(--fs-md); font-weight: 700; margin-bottom: 10px; } /* 플랫폼 이름 */
+.social-card p { font-size: var(--fs-xs); color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 16px; } /* 플랫폼 설명 */
+.social-handle { font-family: var(--font-en); font-size: var(--fs-xs); font-weight: 700; color: var(--color-accent); } /* SNS 핸들 (@xxx) */
+
+/* =============================================
+   5. 지도 + 오시는 길 섹션 (Location)
+   ============================================= */
+.location-section { display: grid; grid-template-columns: 1fr 420px; min-height: 480px; } /* 지도(좌) + 안내(우) 2열 */
+
+/* 지도 */
+.map-wrap { position: relative; overflow: hidden; background: #e8e8e4; }    /* 지도 영역 */
+.map-wrap iframe { width: 100%; height: 100%; min-height: 480px; border: none; display: block; } /* 아이프레임 지도 */
+.map-open-btn { position: absolute; top: 16px; left: 16px; background: var(--color-white); border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); padding: 8px 14px; font-size: var(--fs-xs); font-weight: 600; color: var(--color-text-dark); display: flex; align-items: center; gap: 6px; transition: var(--transition); } /* "지도에서 열기" 버튼 */
+.map-open-btn:hover { background: var(--color-bg-cream); }                  /* 호버 베이지 */
+
+/* 오시는 길 안내 */
+.location-info { background: var(--color-primary); padding: 60px 48px; color: var(--color-white); } /* 짙은 초록 배경 안내판 */
+.location-info .section-label { color: var(--color-accent); margin-bottom: 16px; } /* 섹션 라벨 */
+.location-info h3 { font-size: var(--fs-xl); font-weight: 800; margin-bottom: 36px; } /* "오시는 길" 제목 */
+
+.transport-list { display: flex; flex-direction: column; gap: 24px; }       /* 교통 수단 목록 */
+.transport-item { display: flex; gap: 16px; }                               /* 아이콘 + 텍스트 행 */
+.transport-item .t-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-size: var(--fs-sm); flex-shrink: 0; margin-top: 2px; } /* 교통수단 아이콘 원형 */
+.transport-item .t-text strong { display: block; font-size: var(--fs-xs); color: rgba(255,255,255,0.5); margin-bottom: 4px; } /* 수단 라벨 (지하철 등) */
+.transport-item .t-text span { font-size: var(--fs-sm); color: rgba(255,255,255,0.85); line-height: 1.6; } /* 안내 텍스트 */
+
+/* =============================================
+   6. 반응형 (768px 이하)
+   ============================================= */
+@media (max-width: 768px) {
+  /* 히어로 */
+  .contact-hero { min-height: 300px; }                                      /* 히어로 높이 줄임 */
+  .contact-hero .container { padding-top: 60px; padding-bottom: 60px; }
+
+  /* 폼 섹션 */
+  .contact-form-wrap { grid-template-columns: 1fr; gap: 40px; padding: 0 20px; } /* 1열로 변경 */
+  .contact-form-section { padding: 60px 0; }
+  .contact-info-card { position: static; }                                  /* sticky 해제 */
+
+  /* FAQ */
+  .faq-inner { grid-template-columns: 1fr; gap: 40px; padding: 0 20px; }   /* 1열로 변경 */
+  .faq-section { padding: 60px 0; }
+
+  /* 소셜 */
+  .social-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 0 20px; } /* 2열로 변경 */
+  .social-section { padding: 60px 0; }
+
+  /* 지도 */
+  .location-section { grid-template-columns: 1fr; }                        /* 1열로 변경 */
+  .location-info { padding: 48px 24px; }
+
+  /* 폼 내 2열 → 1열 */
+  .form-row { grid-template-columns: 1fr; }
+  .checkbox-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .social-grid { grid-template-columns: 1fr; }                             /* 1열로 변경 */
+  .contact-info-card { padding: 32px 24px; }
+}
+
+/* 반응형 (768px 이하) */
+@media (max-width: 768px) {
+   .contact-hero { min-height: 300px; }
+   .contact-hero .container { padding-top: 60px; padding-bottom: 60px; }
+ 
+   /* 모든 레이아웃 1열 변환 */
+   .contact-form-wrap { grid-template-columns: 1fr; gap: 40px; padding: 0 20px; }
+   .form-row { grid-template-columns: 1fr; }
+   .checkbox-grid { grid-template-columns: 1fr; }
+   .contact-form-section { padding: 60px 0; }
+   .contact-info-card { position: static; }
+ 
+   .faq-inner { grid-template-columns: 1fr; gap: 40px; padding: 0 20px; }
+   .faq-section { padding: 60px 0; }
+ 
+   .social-grid { grid-template-columns: 1fr; padding: 0 20px; }
+   .social-section { padding: 60px 0; }
+ 
+   .location-section { grid-template-columns: 1fr; }
+   .location-info { padding: 48px 24px; }
+ }

@@ -1,0 +1,153 @@
+/* =============================================
+   style.css — 전역 공유 스타일
+   (모든 페이지에서 공통으로 사용하는 변수·리셋·헤더·푸터)
+   ============================================= */
+
+/* ---------- 1. CSS 변수 (루트) ---------- */
+:root {
+   --color-primary: #2A4A2A;        /* 메인 짙은 초록 */
+   --color-primary-light: #3D6B3D;  /* 밝은 초록 (호버용) */
+   --color-accent: #D4622A;         /* 포인트 오렌지 */
+   --color-accent-light: #E8854E;   /* 밝은 오렌지 */
+   --color-bg-cream: #F5F0E5;       /* 크림/베이지 배경 */
+   --color-bg-dark: #1A1A18;        /* 다크 배경 (푸터·소셜) */
+   --color-bg-dark2: #222220;       /* 약간 밝은 다크 */
+   --color-text-dark: #1A1A18;      /* 기본 본문 텍스트 */
+   --color-text-mid: #4A4A48;       /* 중간 회색 텍스트 */
+   --color-text-light: #8A8A88;     /* 연한 회색 텍스트 */
+   --color-white: #FFFFFF;
+   --color-border: #E0DAD0;         /* 기본 테두리 색 */
+ 
+   --font-ko: 'GmarketSans', 'Noto Sans KR', sans-serif;  /* 한글 폰트 */
+   --font-en: 'Montserrat', sans-serif;                   /* 영문 폰트 */
+ 
+   --fs-xs: 0.75rem;    /* 12px */
+   --fs-sm: 0.875rem;   /* 14px */
+   --fs-base: 1rem;     /* 16px */
+   --fs-md: 1.125rem;   /* 18px */
+   --fs-lg: 1.5rem;     /* 24px */
+   --fs-xl: 2rem;       /* 32px */
+   --fs-2xl: 2.5rem;    /* 40px */
+   --fs-3xl: 3rem;      /* 48px */
+ 
+   --radius-sm: 4px;
+   --radius-md: 8px;
+   --radius-lg: 16px;
+   --radius-pill: 999px;
+ 
+   --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+   --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+   --shadow-lg: 0 8px 40px rgba(0,0,0,0.18);
+ 
+   --transition: 0.3s ease;
+   --max-width: 1200px;   /* 컨텐츠 최대 너비 */
+ }
+ 
+ /* ---------- 2. 전역 리셋 ---------- */
+ *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; } /* 기본 여백 초기화·박스 모델 통일 */
+ html { scroll-behavior: smooth; font-size: 16px; }                         /* 부드러운 스크롤·기준 폰트 */
+ body { font-family: var(--font-ko); color: var(--color-text-dark); background: var(--color-white); line-height: 1.6; -webkit-font-smoothing: antialiased; } /* 기본 폰트·색·줄간격 */
+ img { max-width: 100%; display: block; }                                   /* 이미지 넘침 방지 */
+ a { text-decoration: none; color: inherit; }                               /* 링크 기본 스타일 제거 */
+ ul, ol { list-style: none; }                                               /* 목록 마커 제거 */
+ button { cursor: pointer; border: none; background: none; font-family: inherit; } /* 버튼 기본 스타일 제거 */
+ input, textarea, select { font-family: inherit; }                          /* 폼 요소 폰트 통일 */
+ 
+ /* ---------- 3. 공용 레이아웃 유틸 ---------- */
+ .container { max-width: var(--max-width); margin: 0 auto; padding: 0 40px; } /* 가운데 정렬 컨테이너 */
+ .section-label { font-family: var(--font-en); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-accent); display: flex; align-items: center; gap: 8px; margin-bottom: 16px; } /* 섹션 상단 소제목 라벨 */
+ .section-label::before { content: '—'; color: var(--color-accent); }       /* 라벨 앞 대시 */
+ 
+ /* ---------- 4. 공용 버튼 ---------- */
+ .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: var(--radius-pill); font-size: var(--fs-sm); font-weight: 600; transition: var(--transition); } /* 버튼 기본 구조 */
+ .btn-primary { background: var(--color-primary); color: var(--color-white); } /* 기본 초록 버튼 */
+ .btn-primary:hover { background: var(--color-primary-light); transform: translateY(-2px); box-shadow: var(--shadow-md); } /* 호버 시 살짝 올라가는 효과 */
+ .btn-accent { background: var(--color-accent); color: var(--color-white); }  /* 오렌지 포인트 버튼 */
+ .btn-accent:hover { background: var(--color-accent-light); transform: translateY(-2px); } /* 오렌지 버튼 호버 */
+ .btn-outline { border: 1.5px solid var(--color-primary); color: var(--color-primary); } /* 테두리만 있는 버튼 */
+ .btn-outline:hover { background: var(--color-primary); color: var(--color-white); }     /* 호버 시 채워짐 */
+ 
+ /* =============================================
+    5. 헤더 (Header / GNB)
+    ============================================= */
+ .site-header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 0 40px; height: 68px; display: flex; align-items: center; background: rgba(26, 26, 24, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: background var(--transition); } /* 고정 헤더·반투명 배경·블러 */
+ .site-header.scrolled { background: rgba(26, 26, 24, 0.98); box-shadow: 0 2px 20px rgba(0,0,0,0.3); } /* 스크롤 시 더 불투명 */
+ 
+ .header-inner { max-width: var(--max-width); width: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; } /* 로고 왼쪽 / 우측 그룹 오른쪽 */
+ 
+ /* 네비 + CTA를 하나의 그룹으로 오른쪽 정렬 */
+ .header-right { display: flex; align-items: center; gap: 36px; } /* 네비와 버튼 사이 간격 */
+ 
+ /* 로고 */
+ .site-logo { font-family: var(--font-en); font-size: 1.3rem; font-weight: 800; letter-spacing: 0.05em; color: var(--color-white); } /* 로고 기본 스타일 */
+ .site-logo span { color: var(--color-accent); }                            /* ON 부분 오렌지 강조 */
+ 
+ /* 메인 네비게이션 */
+ .gnb { display: flex; align-items: center; gap: 36px; } /* 네비 아이템 간격 */
+ .gnb a { font-family: var(--font-ko); font-size: var(--fs-sm); font-weight: 500; color: rgba(255,255,255,0.7); transition: color var(--transition); position: relative; padding-bottom: 4px; } /* 네비 링크 기본 */
+ 
+ /* 언더라인 애니메이션 — 가운데에서 양쪽으로 펼쳐짐 */
+ .gnb a::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 1.5px; background: var(--color-white); border-radius: 2px; transform: translateX(-50%); transition: width 0.3s ease; } /* 초기: 너비 0, 가운데 기준점 */
+ .gnb a:hover { color: var(--color-white); } /* 호버 텍스트 밝게 */
+ .gnb a:hover::after { width: 100%; } /* 호버: 양쪽으로 펼쳐짐 */
+ .gnb a.active { color: var(--color-white); } /* 활성 텍스트 흰색 */
+ .gnb a.active::after { width: 100%; background: var(--color-accent); } /* 활성: 오렌지 언더라인 고정 */
+ 
+ /* 헤더 우측 CTA 버튼 */
+ .header-cta { background: var(--color-accent); color: var(--color-white); padding: 8px 20px; border-radius: var(--radius-pill); font-size: var(--fs-sm); font-weight: 600; font-family: var(--font-ko); transition: var(--transition); } /* 참여신청 버튼 */
+ .header-cta:hover { background: var(--color-accent-light); transform: translateY(-1px); } /* 호버 효과 */
+ 
+ /* 햄버거 메뉴 (모바일) */
+ .hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; cursor: pointer; } /* 햄버거 아이콘 컨테이너 */
+ .hamburger span { display: block; width: 24px; height: 2px; background: var(--color-white); border-radius: 2px; transition: var(--transition); } /* 햄버거 바 */
+ .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }  /* 열릴 때 X 형태 */
+ .hamburger.active span:nth-child(2) { opacity: 0; }
+ .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+ 
+ /* 모바일 드로어 메뉴 */
+ .mobile-nav { display: none; position: fixed; top: 68px; left: 0; width: 100%; background: rgba(26,26,24,0.98); padding: 24px 40px; flex-direction: column; gap: 20px; z-index: 999; } /* 모바일 슬라이드다운 메뉴 */
+ .mobile-nav.open { display: flex; }                                         /* 열린 상태 */
+ .mobile-nav a { color: rgba(255,255,255,0.85); font-size: var(--fs-md); font-weight: 500; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); } /* 모바일 메뉴 링크 */
+ 
+ /* =============================================
+    6. 푸터 (Footer)
+    ============================================= */
+ .site-footer { background: var(--color-bg-dark); color: rgba(255,255,255,0.65); padding: 64px 40px 32px; } /* 푸터 배경·패딩 */
+ 
+ .footer-inner { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; } /* 4열 그리드 레이아웃 */
+ 
+ .footer-brand .site-logo { font-size: 1.4rem; margin-bottom: 16px; }       /* 푸터 내 로고 크기 */
+ .footer-brand p { font-size: var(--fs-sm); line-height: 1.8; max-width: 260px; } /* 브랜드 설명 텍스트 */
+ .footer-socials { display: flex; gap: 12px; margin-top: 24px; }             /* SNS 아이콘 목록 */
+ .footer-socials a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); font-size: var(--fs-sm); transition: var(--transition); } /* SNS 아이콘 버튼 */
+ .footer-socials a:hover { background: var(--color-accent); color: var(--color-white); } /* 호버 시 오렌지 배경 */
+ 
+ .footer-col h4 { font-family: var(--font-ko); font-size: var(--fs-sm); font-weight: 700; color: var(--color-white); margin-bottom: 20px; } /* 푸터 컬럼 제목 */
+ .footer-col ul { display: flex; flex-direction: column; gap: 10px; }        /* 링크 목록 */
+ .footer-col ul li a { font-size: var(--fs-sm); color: rgba(255,255,255,0.55); transition: color var(--transition); } /* 푸터 링크 */
+ .footer-col ul li a:hover { color: var(--color-white); }                    /* 호버 시 밝아짐 */
+ 
+ .footer-bottom { max-width: var(--max-width); margin: 0 auto; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; } /* 하단 저작권 바 */
+ .footer-bottom p { font-size: var(--fs-xs); color: rgba(255,255,255,0.35); } /* 저작권 텍스트 */
+ .footer-bottom-links { display: flex; gap: 20px; }                          /* 하단 링크 그룹 */
+ .footer-bottom-links a { font-size: var(--fs-xs); color: rgba(255,255,255,0.35); transition: color var(--transition); } /* 하단 링크 */
+ .footer-bottom-links a:hover { color: rgba(255,255,255,0.7); }
+ 
+ /* =============================================
+    7. 반응형 — 공유 컴포넌트
+    ============================================= */
+ @media (max-width: 768px) {
+   .container { padding: 0 20px; }                                           /* 모바일 좌우 패딩 축소 */
+   .site-header { padding: 0 20px; }                                         /* 헤더 모바일 패딩 */
+   .header-right { display: none; }                                          /* 네비+CTA 전체 숨김 */
+   .hamburger { display: flex; }                                              /* 햄버거 노출 */
+ 
+   .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }             /* 2열로 변경 */
+   .footer-brand { grid-column: 1 / -1; }                                    /* 브랜드 전체 너비 */
+   .site-footer { padding: 48px 20px 24px; }                                 /* 모바일 푸터 패딩 */
+   .footer-bottom { flex-direction: column; gap: 12px; text-align: center; } /* 하단 바 세로 정렬 */
+ }
+ 
+ @media (max-width: 480px) {
+   .footer-inner { grid-template-columns: 1fr; }                             /* 1열로 변경 */
+ }
